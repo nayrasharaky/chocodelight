@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChocoDelight - Premium Chocolate Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="authPage" class="container-fluid auth-container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-6 col-lg-4">
+        <div class="card auth-card shadow-lg border-0">
+          <div class="card-body p-5">
+            <div class="text-center mb-4">
+              <i class="fas fa-cookie-bite fa-3x text-chocolate mb-3"></i>
+              <h2 class="fw-bold text-chocolate">Welcome to ChocoDelight</h2>
+              <p class="text-muted">Sign in to access your account</p>
+            </div>
+            <div id="loginForm" class="auth-form">
+              <form id="loginFormElement">
+                <div class="mb-3">
+                  <label for="loginEmail" class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="loginEmail" required>
+                </div>
+                <div class="mb-4">
+                  <label for="loginPassword" class="form-label">Password</label>
+                  <input type="password" class="form-control" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                </button>
+              </form>
+              <div class="text-center">
+                <p class="text-muted small">Demo credentials: admin@test.com / 123456</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="mainApp" class="d-none">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#" onclick="showPage('home')">
+          <i class="fas fa-cookie-bite me-2"></i>ChocoDelight
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#" onclick="showPage('home')">
+                <i class="fas fa-home me-1"></i>Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('products')">
+                <i class="fas fa-box me-1"></i>Products
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('about')">
+                <i class="fas fa-info-circle me-1"></i>About
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('addProduct')">
+                <i class="fas fa-plus me-1"></i>Add Product
+              </a>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link position-relative" href="#" onclick="showPage('cart')">
+                <i class="fas fa-shopping-cart me-1"></i>Cart
+                <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="logout()">
+                <i class="bi bi-box-arrow-right me-1"></i>Logout
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div id="homePage" class="page">
+      <section class="hero-section">
+        <div class="swiper hero-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide hero-slide hero-gradient-1">
+              <div class="container">
+                <div class="row align-items-center h-100">
+                  <div class="col-lg-6">
+                    <div class="hero-content animate-slide-left">
+                      <span class="hero-badge">Premium Collection</span>
+                      <h1 class="display-3 fw-bold text-white mb-4">Indulge in Pure Chocolate Bliss</h1>
+                      <p class="lead text-white mb-4">Discover our handcrafted chocolate collection made with the finest ingredients from around the world.</p>
+                      <div class="hero-buttons">
+                        <button class="btn btn-warning btn-lg me-3" onclick="showPage('products')">
+                          <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                        </button>
+                        <button class="btn btn-outline-light btn-lg" onclick="showPage('about')">
+                          <i class="fas fa-info-circle me-2"></i>Learn More
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="hero-image animate-slide-right">
+                      <div class="floating-card text-center">
+                        <i class="fas fa-cookie-bite fa-5x text-white mb-3"></i>
+                        <h3 class="text-white">Premium Quality</h3>
+                        <p class="text-white mb-0">Handcrafted with love</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide hero-slide hero-gradient-2">
+              <div class="container">
+                <div class="row align-items-center h-100">
+                  <div class="col-lg-6">
+                    <div class="hero-content animate-slide-left">
+                      <span class="hero-badge">Limited Edition</span>
+                      <h1 class="display-3 fw-bold text-white mb-4">Artisan Chocolate Creations</h1>
+                      <p class="lead text-white mb-4">Experience the perfect blend of tradition and innovation in every bite of our exclusive chocolate collection.</p>
+                      <div class="hero-buttons">
+                        <button class="btn btn-warning btn-lg me-3" onclick="showPage('products')">
+                          <i class="fas fa-heart me-2"></i>Explore Collection
+                        </button>
+                        <button class="btn btn-outline-light btn-lg" onclick="showPage('cart')">
+                          <i class="fas fa-shopping-cart me-2"></i>View Cart
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="hero-image animate-slide-right">
+                      <div class="floating-card text-center">
+                        <i class="fas fa-award fa-5x text-white mb-3"></i>
+                        <h3 class="text-white">Award Winning</h3>
+                        <p class="text-white mb-0">Recognized worldwide</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide hero-slide hero-gradient-3">
+              <div class="container">
+                <div class="row align-items-center h-100">
+                  <div class="col-lg-6">
+                    <div class="hero-content animate-slide-left">
+                      <span class="hero-badge">Special Offer</span>
+                      <h1 class="display-3 fw-bold text-white mb-4">Sweet Moments Await</h1>
+                      <p class="lead text-white mb-4">Create unforgettable memories with our premium chocolate gifts perfect for any special occasion.</p>
+                      <div class="hero-buttons">
+                        <button class="btn btn-warning btn-lg me-3" onclick="showPage('products')">
+                          <i class="fas fa-gift me-2"></i>Gift Collection
+                        </button>
+                        <button class="btn btn-outline-light btn-lg" onclick="showPage('about')">
+                          <i class="fas fa-star me-2"></i>Our Story
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="hero-image animate-slide-right">
+                      <div class="floating-card text-center">
+                        <i class="fas fa-gem fa-5x text-white mb-3"></i>
+                        <h3 class="text-white">Luxury Experience</h3>
+                        <p class="text-white mb-0">Unforgettable taste</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+      </section>
+      <section class="features-section py-5">
+        <div class="container">
+          <div class="section-header text-center mb-5">
+            <h2 class="display-5 fw-bold text-chocolate">Why Choose ChocoDelight?</h2>
+            <p class="lead text-muted">Experience the difference with our premium chocolate collection</p>
+          </div>
+          <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+              <div class="feature-card text-center animate-slide-up">
+                <div class="feature-icon">
+                  <i class="fas fa-leaf"></i>
+                </div>
+                <h4 class="text-chocolate mb-3">Natural Ingredients</h4>
+                <p class="text-muted">We use only the finest natural ingredients sourced from sustainable farms around the world.</p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+              <div class="feature-card text-center animate-slide-up">
+                <div class="feature-icon">
+                  <i class="fas fa-hands"></i>
+                </div>
+                <h4 class="text-chocolate mb-3">Handcrafted Quality</h4>
+                <p class="text-muted">Every piece is carefully handcrafted by our master chocolatiers with decades of experience.</p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+              <div class="feature-card text-center animate-slide-up">
+                <div class="feature-icon">
+                  <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h4 class="text-chocolate mb-3">Fast Delivery</h4>
+                <p class="text-muted">Fresh chocolates delivered to your doorstep with our temperature-controlled shipping.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-5 bg-light">
+        <div class="container">
+          <div class="section-header text-center mb-5">
+            <h2 class="display-5 fw-bold text-chocolate">Featured Products</h2>
+            <p class="lead text-muted">Discover our most popular chocolate creations</p>
+          </div>
+          <div class="row" id="featuredProducts">
+ <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="images\Raspberrychocolate.jpeg" class="card-img-top product-image" alt="Raspberry Chocolate Hearts" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-image-placeholder" style="display:none;">
+              <i class="fas fa-image"></i>
+            </div>
+            <div class="product-overlay">
+              <button class="btn btn-warning" onclick="addToCart(1)">
+                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+              </button>
+              <button class="btn btn-light" onclick="viewProduct(1)">
+                <i class="fas fa-eye me-2"></i>View Details
+              </button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-chocolate">Raspberry Chocolate Hearts</h5>
+            <p class="card-text text-muted flex-grow-1">Delicious raspberry chocolate hearts perfect for special occasions and romantic gifts</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="h4 text-chocolate mb-0">$89.99</span>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" onclick="addToCart(1)">
+                  <i class="fas fa-shopping-cart me-1"></i>Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="images\Decadent Hazelnut Praline Fudge_ Perfect Christmas Recipe!.jpeg" class="card-img-top product-image" alt="Hazelnut Praline Fudge"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-image-placeholder" style="display:none;">
+              <i class="fas fa-image"></i>
+            </div>
+            <div class="product-overlay">
+              <button class="btn btn-warning" onclick="addToCart(2)">
+                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+              </button>
+              <button class="btn btn-light" onclick="viewProduct(2)">
+                <i class="fas fa-eye me-2"></i>View Details
+              </button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-chocolate">Hazelnut Praline Fudge</h5>
+            <p class="card-text text-muted flex-grow-1">Decadent hazelnut praline fudge, perfect for Christmas celebrations and special occasions</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="h4 text-chocolate mb-0">$4.50</span>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" onclick="addToCart(2)">
+                  <i class="fas fa-shopping-cart me-1"></i>Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="images\TRUFFLES.jpeg" class="card-img-top product-image" alt="Chocolate Ganache Truffles"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-image-placeholder" style="display:none;">
+              <i class="fas fa-image"></i>
+            </div>
+            <div class="product-overlay">
+              <button class="btn btn-warning" onclick="addToCart(3)">
+                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+              </button>
+              <button class="btn btn-light" onclick="viewProduct(3)">
+                <i class="fas fa-eye me-2"></i>View Details
+              </button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-chocolate">Chocolate Ganache Truffles</h5>
+            <p class="card-text text-muted flex-grow-1">Rich chocolate ganache truffles made with premium ingredients and handcrafted perfection</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="h4 text-chocolate mb-0">$42.00</span>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" onclick="addToCart(3)">
+                  <i class="fas fa-shopping-cart me-1"></i>Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+          </div>
+          <div class="text-center mt-5">
+            <button class="btn btn-primary btn-lg" onclick="showPage('products')">
+              <i class="fas fa-eye me-2"></i>View All Products
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+<div id="productsPage" class="page d-none">
+  <div class="container mt-5 pt-5">
+    <div class="section-header text-center mb-5">
+      <h2 class="display-5 fw-bold text-chocolate">Our Chocolate Collection</h2>
+      <p class="lead text-muted">Indulge in our premium handcrafted chocolates</p>
+    </div>
+    <div class="row" id="productsContainer">
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="images\Raspberrychocolate.jpeg" class="card-img-top product-image" alt="Raspberry Chocolate Hearts"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-image-placeholder" style="display:none;">
+              <i class="fas fa-image"></i>
+            </div>
+            <div class="product-overlay">
+              <button class="btn btn-warning" onclick="addToCart(1)">
+                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+              </button>
+              <button class="btn btn-light" onclick="viewProduct(1)">
+                <i class="fas fa-eye me-2"></i>View Details
+              </button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-chocolate">Raspberry Chocolate Hearts</h5>
+            <p class="card-text text-muted flex-grow-1">Delicious raspberry chocolate hearts perfect for special occasions</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="h4 text-chocolate mb-0">$89.99</span>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" onclick="addToCart(1)">
+                  <i class="fas fa-shopping-cart me-1"></i>Add to Cart
+                </button>
+                <button class="btn btn-outline-danger btn-sm" onclick="removeProduct(1)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="images\Decadent Hazelnut Praline Fudge_ Perfect Christmas Recipe!.jpeg" class="card-img-top product-image" alt="Hazelnut Praline Fudge"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-image-placeholder" style="display:none;">
+              <i class="fas fa-image"></i>
+            </div>
+            <div class="product-overlay">
+              <button class="btn btn-warning" onclick="addToCart(2)">
+                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+              </button>
+              <button class="btn btn-light" onclick="viewProduct(2)">
+                <i class="fas fa-eye me-2"></i>View Details
+              </button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-chocolate">Hazelnut Praline Fudge</h5>
+            <p class="card-text text-muted flex-grow-1">Decadent hazelnut praline fudge, perfect for Christmas celebrations</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="h4 text-chocolate mb-0">$4.50</span>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" onclick="addToCart(2)">
+                  <i class="fas fa-shopping-cart me-1"></i>Add to Cart
+                </button>
+                <button class="btn btn-outline-danger btn-sm" onclick="removeProduct(2)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="images\TRUFFLES.jpeg" class="card-img-top product-image" alt="Chocolate Ganache Truffles"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-image-placeholder" style="display:none;">
+              <i class="fas fa-image"></i>
+            </div>
+            <div class="product-overlay">
+              <button class="btn btn-warning" onclick="addToCart(3)">
+                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+              </button>
+              <button class="btn btn-light" onclick="viewProduct(3)">
+                <i class="fas fa-eye me-2"></i>View Details
+              </button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-chocolate">Chocolate Ganache Truffles</h5>
+            <p class="card-text text-muted flex-grow-1">Rich chocolate ganache truffles made with premium ingredients</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="h4 text-chocolate mb-0">$42.00</span>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" onclick="addToCart(3)">
+                  <i class="fas fa-shopping-cart me-1"></i>Add to Cart
+                </button>
+                <button class="btn btn-outline-danger btn-sm" onclick="removeProduct(3)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div id="aboutPage" class="page d-none">
+      <div class="container mt-5 pt-5">
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-6">
+            <h2 class="display-5 fw-bold text-chocolate mb-4">About ChocoDelight</h2>
+            <p class="lead text-muted mb-4">
+              Founded in 1985, ChocoDelight has been crafting premium chocolates with passion and dedication for over three decades.
+            </p>
+            <p class="text-muted mb-4">
+              Our master chocolatiers combine traditional techniques with innovative flavors to create unforgettable chocolate experiences. 
+              We source our cocoa beans from sustainable farms and work directly with farmers to ensure the highest quality ingredients.
+            </p>
+            <div class="row">
+              <div class="col-6">
+                <div class="text-center">
+                  <h3 class="text-chocolate">35+</h3>
+                  <p class="text-muted">Years of Excellence</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="text-center">
+                  <h3 class="text-chocolate">50+</h3>
+                  <p class="text-muted">Unique Flavors</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="bg-light rounded p-5 text-center">
+              <i class="fas fa-cookie-bite fa-5x text-chocolate mb-4"></i>
+              <h4 class="text-chocolate">Our Mission</h4>
+              <p class="text-muted">To bring joy and sweetness to every moment through our exceptional chocolate creations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="addProductPage" class="page d-none">
+      <div class="container mt-5 pt-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card">
+              <div class="card-header text-white">
+                <h4 class="mb-0"><i class="fas fa-plus me-2"></i>Add New Product</h4>
+              </div>
+              <div class="card-body">
+                <form id="addProductForm">
+                  <div class="mb-3">
+                    <label for="productName" class="form-label">Product Name</label>
+                    <input type="text" class="form-control" id="productName" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productPrice" class="form-label">Price ($)</label>
+                    <input type="number" class="form-control" id="productPrice" step="0.01" min="0" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productDescription" class="form-label">Description</label>
+                    <textarea class="form-control" id="productDescription" rows="3" required></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productImage" class="form-label">Image URL</label>
+                    <input type="url" class="form-control" id="productImage" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>Add Product
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="cartPage" class="page d-none">
+      <div class="container mt-5 pt-5">
+        <div class="section-header text-center mb-5">
+          <h2 class="display-5 fw-bold text-chocolate">Shopping Cart</h2>
+          <p class="lead text-muted">Review your selected items</p>
+        </div>
+        <div class="row">
+          <div class="col-lg-8">
+            <div id="cartItems">
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card">
+              <div class="card-header text-white">
+                <h5 class="mb-0">Order Summary</h5>
+              </div>
+              <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Subtotal:</span>
+                  <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Tax (10%):</span>
+                  <span id="cartTax">$0.00</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                  <strong>Total:</strong>
+                  <strong id="cartTotal">$0.00</strong>
+                </div>
+                <button class="btn btn-success w-100" onclick="checkout()">
+                  <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
